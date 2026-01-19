@@ -26,6 +26,56 @@ LiveKit’s default behavior interrupts the agent even when the user says small 
 This breaks long explanations and feels unnatural.
 <!--END_DESCRIPTION-->
 
+## Main Idea
+<!--BEGIN_DESCRIPTION-->
+The same word means different things depending on agent state
+
+Example:
+
+“yeah” while agent is talking → just listening
+
+“yeah” when agent is silent → real response
+
+So I added state awareness.
+<!--END_DESCRIPTION-->
+
+## STEPS (How the Logic Works)
+
+<!--BEGIN_DESCRIPTION-->
+
+Step 1: Words Are Grouped by Meaning
+
+Two word groups are defined:
+
+Ignore words → words that usually mean “I am listening”
+Examples: yeah, ok, hmm, uh
+
+Interrupt words → words that clearly mean “stop or change”
+Examples: stop, wait, no, but
+
+These lists can be easily changed in the code.
+
+Step 2: The Agent Tracks Whether It Is Speaking
+
+The agent keeps track of:
+
+When speech starts
+
+When speech ends
+
+This allows the system to know whether the agent is currently talking or waiting for input.
+
+Step 3: User Speech Is Checked After Transcription
+
+Instead of reacting immediately to sound (VAD), the system waits until:
+
+The user’s speech is converted to text
+
+A decision is made based on meaning
+
+This avoids false interruptions.
+
+<!--END_DESCRIPTION-->
 ## What is Agents?
 
 <!--BEGIN_DESCRIPTION-->
