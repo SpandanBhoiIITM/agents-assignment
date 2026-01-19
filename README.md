@@ -20,6 +20,12 @@
 
 Looking for the JS/TS library? Check out [AgentsJS](https://github.com/livekit/agents-js)
 
+## Key Problem
+<!--BEGIN_DESCRIPTION-->
+LiveKit’s default behavior interrupts the agent even when the user says small listener words like “yeah”, “ok”, or “hmm”.
+This breaks long explanations and feels unnatural.
+<!--END_DESCRIPTION-->
+
 ## What is Agents?
 
 <!--BEGIN_DESCRIPTION-->
